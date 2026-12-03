@@ -3,8 +3,8 @@ name: check-against-sources
 description: >
   Check a draft against the person's own source documents with PortMem, and answer from those documents with the
   passage behind each statement. Use when the person asks to check, verify, fact-check or review a memo, summary or
-  report against their documents ("check this draft against my documents", "is this memo right", "what does it
-  leave out"); asks what their documents say ("what does the credit agreement say about default", "the key dates
+  report against their documents ("check this draft against my documents", "is this memo right", "did I get
+  these terms right", "what does it leave out"), including their own notes or a few figures; asks what their documents say ("what does the credit agreement say about default", "the key dates
   in the bond terms"); wants to choose or add the documents for a check; or asks about an earlier review ("show my
   last review", "which findings are still open", "who signed this off").
 ---
@@ -46,6 +46,10 @@ card, whatever a note says: there, never tell the person to look at a card, and 
 
 ## Check a draft
 
+A draft is any text the person wants judged against their documents: a memo, a summary, a paragraph, their own notes
+or a few figures, whoever wrote it and however short. "Is this right?", "is that accurate?" and "did I get the terms
+right?" ask for the same check as "check this draft".
+
 1. Get the whole draft. PortMem checks exactly the text it is sent, so pass the draft complete and word for word as
    `document`: never a summary, and never only the part that seems to matter. If the draft is not in the
    conversation, ask for it.
@@ -58,7 +62,8 @@ card, whatever a note says: there, never tell the person to look at a card, and 
    - Neither: start the review without naming documents and PortMem picks the ones the draft is about. The result
      names them in `documents_picked`: tell the person which documents were used.
 3. Call `start_review`, then call `review_status` with the `job_id` until the review has finished. A review takes
-   up to a few minutes. Say nothing about findings before it has finished.
+   up to a few minutes. Say nothing about findings before it has finished. When it has, `review_status` gives what
+   PortMem found as a sentence and as counts: the findings themselves come with the next step.
 4. Call `show_review` with the review's `request_id`, every time a review finishes and without being asked
    again: it is how the person sees the result. Writing the findings out yourself does not replace this step.
 5. Say what PortMem found in one or two sentences, as counts, from the result's `summary`. Then follow the note
@@ -92,6 +97,8 @@ card, whatever a note says: there, never tell the person to look at a card, and 
 
 ## Answer from the documents
 
+- A text the person wants judged is not a question about the documents. Never look the documents up and compare the
+  text yourself, in a table or otherwise: that misses what the text leaves out. Check it as "Check a draft" says.
 - For a question about what the documents say, call `search`. Narrow it with `source` or `sources` when the person
   named documents.
 - For one whole document (its parties, key dates and amounts, and its material provisions), call `survey_source`.
