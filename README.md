@@ -29,7 +29,7 @@ A PortMem account. Your documents stay in your own workspace and are visible onl
 with.
 
 - Website: https://portmem.com
-- Setup steps for each assistant: https://portmem.com/mcp.html
+- Guides for each assistant: https://portmem.com/mcp.html
 - Privacy: https://portmem.com/privacy.html
 - Support: https://portmem.com/support.html
 
